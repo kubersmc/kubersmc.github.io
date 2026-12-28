@@ -1,6 +1,7 @@
 ---
 // The newest release: a button for the visitor's system, and all files below it.
-// Before the first release, what is in its slot is shown instead.
+// Before the first release, what is in its slot is shown instead. `alone` leaves out the list,
+// for a page that has one.
 import { newest } from '../github';
 import { KINDS, KIND_NAMES, NAMES, PROCESSORS, findFile, type System } from '../release';
 
@@ -50,6 +51,7 @@ const WORDS = {
 };
 
 const lang = Astro.props.lang as 'en' | 'pt';
+const { alone = false } = Astro.props;
 const words = WORDS[lang];
 const kinds = KIND_NAMES[lang];
 const release = await newest;
@@ -62,7 +64,7 @@ const install = 'curl -fsSL https://raw.githubusercontent.com/kubersmc/project-k
   <div data-unreleased hidden={!!release}><slot /></div>
   <div data-released hidden={!release}>
     {systems.map((system) => (
-      <div data-for={system} data-name={`${words.download} ${NAMES[system]}`} hidden>
+      <div data-for={system} hidden>
         {system === 'linux' ? (
           <Fragment>
             <p class="which">{words.which}</p>
@@ -89,7 +91,7 @@ const install = 'curl -fsSL https://raw.githubusercontent.com/kubersmc/project-k
     ))}
     <p data-for="away" hidden>{words.away}</p>
     {systems.map((system) => <p data-for={`no-${system}`} hidden>{words.missing} {NAMES[system]}.</p>)}
-    <details open>
+    {!alone && <details open>
     <summary>{words.others}</summary>
     <div class="files">
       {systems.map((system) => (
@@ -112,7 +114,7 @@ const install = 'curl -fsSL https://raw.githubusercontent.com/kubersmc/project-k
       ))}
     </div>
     <p><a href={lang === 'pt' ? '/pt/releases/' : '/releases/'}>{words.notes}</a></p>
-    </details>
+    </details>}
   </div>
 </kubers-download>
 
@@ -171,7 +173,8 @@ const install = 'curl -fsSL https://raw.githubusercontent.com/kubersmc/project-k
       link(to, KINDS[system].find(({ kind }) => kind === to.dataset.get)!.ends[processor]);
     });
     // Whoever has the button seldom needs the rest. Left alone once the visitor opened it.
-    if (!('shown' in box.dataset)) box.querySelector('details')!.open = false;
+    const list = box.querySelector('details');
+    if (list && !('shown' in box.dataset)) list.open = false;
     box.dataset.shown = '';
     // Those for Linux differ, and there is one line for all.
     if (system !== 'linux') own.querySelector('[data-size]')!.textContent = `, ${Math.round(file.size / 1e6)} MB`;
@@ -180,15 +183,6 @@ const install = 'curl -fsSL https://raw.githubusercontent.com/kubersmc/project-k
       const other = to.dataset.other as Processor;
       link(to, ends[other]);
       if (other === processor) to.hidden = true;
-    });
-
-    // The button on top of the page does the same, and then shows what to do with the file.
-    // Browsers do not tell which Linux it is, so there it only leads to the choice.
-    all<HTMLAnchorElement>('[data-download]', document).forEach((button) => {
-      button.textContent = own.dataset.name!;
-      if (system === 'linux') return;
-      button.href = file.url;
-      button.onclick = () => box.closest('section')?.scrollIntoView();
     });
   }
 

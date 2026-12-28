@@ -88,6 +88,9 @@ function files(release: Notes, lang: 'en' | 'pt') {
   return groups + (checks && `<div><h4>${WORDS[lang].others}</h4><ul>${checks}</ul></div>`);
 }
 
+/** Where the newest release has its download, which is not made here. */
+export const DOWNLOAD = '<div data-place></div>';
+
 /** The list of releases, as HTML. */
 export function renderNotes(all: Notes[], lang: 'en' | 'pt'): string {
   const words = WORDS[lang];
@@ -105,12 +108,13 @@ export function renderNotes(all: Notes[], lang: 'en' | 'pt'): string {
     const own = files(release, lang);
     return `<article id="v${version}"${release === newest ? ' class="newest"' : ''}>
       <header>
-        <svg viewBox="0 0 64 44" aria-hidden="true"><path class="top" d="M32 0 64 16 32 32 0 16Z"/><path class="lit" d="M0 16 32 32V44L0 28Z"/><path class="dim" d="M64 16 32 32V44L64 28Z"/></svg>
+        <svg${release === newest ? ' id="latest"' : ''} viewBox="0 0 64 44" aria-hidden="true"><path class="top" d="M32 0 64 16 32 32 0 16Z"/><path class="lit" d="M0 16 32 32V44L0 28Z"/><path class="dim" d="M64 16 32 32V44L64 28Z"/></svg>
         <h2><a href="#v${version}">${version}</a></h2>
         <p><time datetime="${release.date}">${day.format(new Date(release.date))}</time></p>
         ${mark && `<p class="mark">${mark}</p>`}
       </header>
       <div class="said">
+        ${release === newest ? DOWNLOAD : ''}
         <div lang="en">${wrap(release.above)}${groups}${wrap(release.below)}</div>
         ${own && `<details${release === newest ? ' open' : ''}><summary>${words.files}</summary><div class="files">${own}</div></details>`}
         <p><a href="${escape(release.url)}">${words.github}</a></p>

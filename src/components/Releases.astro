@@ -2,24 +2,24 @@
 // The page of all releases. It is built with those there are, and the browser asks GitHub again.
 import Landing from '../layouts/Landing.astro';
 import Bar from './Bar.astro';
+import Download from './Download.astro';
 import Foot from './Foot.astro';
 import { releases } from '../github';
-import { renderNotes } from '../notes';
+import { DOWNLOAD, renderNotes } from '../notes';
 
 const lang = Astro.props.lang as 'en' | 'pt';
 const words = {
   en: {
     title: 'Releases of kubers', heading: 'Releases', description: 'All versions of kubers, what changed in each, and their files.',
     intro: 'What changed in each version of kubers. Once installed, it gets new ones by itself.',
-    get: 'Get kubers',
   },
   pt: {
     title: 'Versões do kubers', heading: 'Versões', description: 'Todas as versões do kubers, o que mudou em cada uma, e os arquivos.',
     intro: 'O que mudou em cada versão do kubers. Depois de instalado, ele busca as novas sozinho. As notas são escritas em inglês.',
-    get: 'Baixar o kubers',
   },
 }[lang];
 const all = await releases;
+const [above, below = ''] = renderNotes(all, lang).split(DOWNLOAD);
 ---
 
 <Landing lang={lang === 'pt' ? 'pt-BR' : 'en'} title={words.title} description={words.description} page="releases/">
@@ -29,13 +29,12 @@ const all = await releases;
     <h1>{words.heading}</h1>
     <div>
       <p>{words.intro}</p>
-      <div class="actions"><a class="button main" href={lang === 'pt' ? '/pt/#start' : '/#start'}>{words.get}</a></div>
     </div>
   </div>
 </div>
 <div class="ground">
   <svg class="edge" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path fill="#35cdbd" d="M0-1L50 6V10L0 3Z"/><path fill="#1c9b8f" d="M100-1L50 6V10L100 3Z"/><path fill="#7df3e6" d="M0-1H100V0L50 7L0 0Z"/></svg>
-  <main class="inner part releases" id="releases" data-lang={lang} data-built={JSON.stringify(all)} set:html={renderNotes(all, lang)} />
+  <main class="inner part releases" id="releases" data-lang={lang} data-built={JSON.stringify(all)}><Fragment set:html={above} />{below && <Download lang={lang} alone />}<Fragment set:html={below} /></main>
   <Foot lang={lang} />
 </div>
 </Landing>
@@ -53,7 +52,9 @@ const all = await releases;
       // One answer has a hundred at most. Older ones are those that the site was built with.
       const all = now.length < 100 ? now : [...now, ...built.filter((old) => !now.some((release) => release.version === old.version))];
       if (JSON.stringify(all) !== JSON.stringify(built)) {
+        const download = place.querySelector('kubers-download');
         place.innerHTML = renderNotes(all, place.dataset.lang as 'en' | 'pt');
+        if (download) place.querySelector('[data-place]')?.replaceWith(download);
         document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
       }
     }
