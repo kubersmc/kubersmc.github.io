@@ -116,11 +116,50 @@ dt { font-weight: 600; }
 .start .after, .limits p { margin-top: 24px; }
 .limits ul { margin-top: 14px; padding-left: 1.1em; display: grid; gap: 10px; color: var(--soft); }
 
+/* The releases: a layer of the logo for each, in its order of colors */
+.bar a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; }
+.releases { display: grid; grid-template-columns: minmax(0, 1fr); }
+.releases article { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 28px clamp(32px, 5vw, 80px); padding-block: clamp(40px, 5vw, 72px); border-top: 1px solid var(--line); scroll-margin-top: 0; }
+.releases article:first-child { border: 0; padding-top: 0; }
+.releases article { --top: var(--krs); --lit: var(--krs-lit); --dim: var(--krs-dim); }
+.releases article:nth-child(3n + 2) { --top: var(--fabric); --lit: var(--fabric-lit); --dim: var(--fabric-dim); }
+.releases article:nth-child(3n) { --top: var(--neo); --lit: var(--neo-lit); --dim: var(--neo-dim); }
+.releases header { align-self: start; position: sticky; top: 28px; }
+.releases svg { display: block; width: 64px; margin-bottom: 18px; }
+.releases .top { fill: var(--top); } .releases .lit { fill: var(--lit); } .releases .dim { fill: var(--dim); }
+.releases h2 { font-size: 2.75rem; }
+.releases .newest h2 { font-size: clamp(3rem, 5vw, 4.25rem); }
+.releases h2 a:not(.button) { color: var(--text); text-decoration: none; }
+.releases h2 a:hover { text-decoration: underline; }
+.releases h2 + p { margin-top: 10px; }
+.releases .mark { display: inline-block; margin-top: 14px; padding: 3px 12px; border-radius: 6px; background: var(--top); color: var(--ink); font-size: .875rem; font-weight: 600; }
+.releases h3 { font-size: 1.375rem; font-weight: 600; }
+.releases section + section, .words + section, section + .words { margin-top: 32px; }
+.releases section ul, .words ul { display: grid; gap: 10px; margin-top: 12px; padding-left: 1.1em; }
+.releases section li::marker { color: var(--top); }
+.releases section li a { font-size: .875rem; text-decoration: none; }
+.releases section li a:hover { text-decoration: underline; }
+.words { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; overflow-wrap: anywhere; }
+.words h3:not(:first-child) { margin-top: 14px; }
+.words pre { padding: 18px; border-radius: 12px; background: var(--panel); font-size: .8125rem; overflow-x: auto; }
+.releases details { margin-top: 36px; padding: 18px 24px; border-radius: 12px; background: var(--panel); }
+.releases div:empty + details { margin-top: 0; }
+.releases summary { font-weight: 600; cursor: pointer; }
+.releases .said > p { margin-top: 20px; }
+.files h4 { margin-top: 22px; font-weight: 600; }
+.releases .files ul { list-style: none; padding: 0; font-size: .9375rem; }
+.releases .files li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 24px; padding-block: 8px; border-bottom: 1px solid var(--line); }
+.releases .files li:last-child { border: 0; }
+.releases .links { display: flex; flex-wrap: wrap; gap: 2px 20px; }
+.releases small { font-size: .8125rem; color: var(--soft); }
+
 footer { border-top: 1px solid var(--line); color: var(--soft); font-size: .9375rem; }
 footer .inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 48px; padding-block: 32px; }
 footer nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 
 @media (max-width: 999px) {
+  .releases article { grid-template-columns: minmax(0, 1fr); }
+  .releases header { position: static; }
   .about, .crash, .launcher, .own-text, .start { grid-template-columns: minmax(0, 1fr); }
   .line { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .crash .report { height: 14rem; }

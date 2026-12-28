@@ -1,6 +1,8 @@
 ---
 import Landing from '../layouts/Landing.astro';
+import Bar from '../components/Bar.astro';
 import Download from '../components/Download.astro';
+import Foot from '../components/Foot.astro';
 ---
 
 <Landing
@@ -10,14 +12,7 @@ import Download from '../components/Download.astro';
 >
 
 <div class="layer kubers">
-  <header class="inner bar">
-    <a class="name" href="/"><img src="/images/logo.svg" alt="" width="36" height="36">kubers</a>
-    <a href="/start/install/">Documentation</a>
-    <a href="#mods">Make mods</a>
-    <a href="https://discord.gg/HFmm7XczdH">Discord</a>
-    <a href="https://github.com/kubersmc/project-kubers">GitHub</a>
-    <a href="/pt/" lang="pt" hreflang="pt">Português</a>
-  </header>
+  <Bar lang="en" />
   <main class="inner">
     <div class="opening">
       <h1>Fabric and NeoForge mods in the same game</h1>
@@ -188,15 +183,6 @@ cargo build --release</pre>
     </aside>
   </section>
 
-  <footer>
-    <div class="inner">
-      <p>Free software under the LGPL, version 2.1 or later. Not made by, or affiliated with, Mojang, Microsoft, NeoForged or FabricMC.</p>
-      <nav aria-label="Project">
-        <a href="https://github.com/kubersmc/project-kubers">GitHub</a>
-        <a href="https://discord.gg/HFmm7XczdH">Discord</a>
-        <a href="https://github.com/kubersmc/project-kubers/issues">Report a problem</a>
-      </nav>
-    </div>
-  </footer>
+  <Foot lang="en" />
 </div>
 </Landing>

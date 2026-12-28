@@ -1,8 +1,8 @@
 ---
 // The newest release: a button for the visitor's system, and all files below it.
 // Before the first release, what is in its slot is shown instead.
-import { newest } from '../newest';
-import { KINDS, REPOSITORY, findFile, type Processor, type System } from '../release';
+import { newest } from '../github';
+import { KINDS, KIND_NAMES, NAMES, PROCESSORS, findFile, type System } from '../release';
 
 const WORDS = {
   en: {
@@ -25,11 +25,6 @@ const WORDS = {
       linux: 'Open the file to install it. An AppImage is not installed: allow it to run in its properties first. Or install kubers with a command, for yourself alone and without an administrator:',
     },
     command: 'Command to install kubers',
-    kinds: {
-      setup: 'Installer', msi: '.msi, for all users', zip: '.zip, does not update itself',
-      pkg: 'Installer', dmg: '.dmg, to drag to Applications',
-      appimage: 'Any other (AppImage)', deb: 'Debian, Ubuntu, Mint', rpm: 'Fedora, openSUSE', pacman: 'Arch, Manjaro', archive: '.tar.gz',
-    },
   },
   pt: {
     download: 'Baixar para',
@@ -51,20 +46,15 @@ const WORDS = {
       linux: 'Abra o arquivo para instalar. O AppImage não se instala: antes de abrir, permita a execução nas propriedades dele. Ou instale o kubers por um comando, só para você e sem precisar de administrador:',
     },
     command: 'Comando para instalar o kubers',
-    kinds: {
-      setup: 'Instalador', msi: '.msi, para todos os usuários', zip: '.zip, não se atualiza sozinho',
-      pkg: 'Instalador', dmg: '.dmg, para arrastar até Aplicativos',
-      appimage: 'Qualquer outro (AppImage)', deb: 'Debian, Ubuntu, Mint', rpm: 'Fedora, openSUSE', pacman: 'Arch, Manjaro', archive: '.tar.gz',
-    },
   },
 };
 
-const words = WORDS[Astro.props.lang as 'en' | 'pt'];
+const lang = Astro.props.lang as 'en' | 'pt';
+const words = WORDS[lang];
+const kinds = KIND_NAMES[lang];
 const release = await newest;
-const NAMES: Record<System, string> = { windows: 'Windows', macos: 'macOS', linux: 'Linux' };
 const systems = Object.keys(NAMES) as System[];
-const processors = (system: System): [Processor, string][] =>
-  system === 'macos' ? [['arm', 'Apple'], ['x86', 'Intel']] : [['x86', 'x86-64'], ['arm', 'ARM']];
+const processors = (system: System) => PROCESSORS[system];
 const install = 'curl -fsSL https://raw.githubusercontent.com/kubersmc/project-kubers/main/packaging/linux/install.sh | sh';
 ---
 
@@ -78,7 +68,7 @@ const install = 'curl -fsSL https://raw.githubusercontent.com/kubersmc/project-k
             <p class="which">{words.which}</p>
             <div class="choices">
               {KINDS.linux.filter(({ kind }) => kind !== 'archive').map(({ kind }) => (
-                <a class="get" data-get={kind}>{words.kinds[kind as keyof typeof words.kinds]}</a>
+                <a class="get" data-get={kind}>{kinds[kind]}</a>
               ))}
             </div>
           </Fragment>
@@ -108,11 +98,11 @@ const install = 'curl -fsSL https://raw.githubusercontent.com/kubersmc/project-k
           <ul>
             {KINDS[system].map(({ kind, ends }) => (
               <li data-group hidden={!processors(system).some(([processor]) => findFile(release, ends[processor]))}>
-                <span>{words.kinds[kind as keyof typeof words.kinds]}</span>
+                <span>{kinds[kind]}</span>
                 <span class="links">
                   {processors(system).map(([processor, name]) => {
                     const file = findFile(release, ends[processor]);
-                    return <a data-end={ends[processor]} href={file?.url} hidden={!file} aria-label={`${NAMES[system]}, ${words.kinds[kind as keyof typeof words.kinds]}, ${name}`}>{name}</a>;
+                    return <a data-end={ends[processor]} href={file?.url} hidden={!file} aria-label={`${NAMES[system]}, ${kinds[kind]}, ${name}`}>{name}</a>;
                   })}
                 </span>
               </li>
@@ -121,7 +111,7 @@ const install = 'curl -fsSL https://raw.githubusercontent.com/kubersmc/project-k
         </div>
       ))}
     </div>
-    <p><a href={`${REPOSITORY}/releases/latest`}>{words.notes}</a></p>
+    <p><a href={lang === 'pt' ? '/pt/releases/' : '/releases/'}>{words.notes}</a></p>
     </details>
   </div>
 </kubers-download>

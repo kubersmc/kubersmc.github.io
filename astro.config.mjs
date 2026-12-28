@@ -38,7 +38,16 @@ export default defineConfig({
           items: [{ autogenerate: { directory: 'making-mods' } }],
         },
         group('Reference', 'Referência', 'reference', ['commands', 'files']),
-        group('The project', 'O projeto', 'project', ['how-it-works', 'roadmap', 'contributing']),
+        {
+          label: 'The project',
+          translations: { 'pt-BR': 'O projeto' },
+          items: [
+            'project/how-it-works',
+            { label: 'Releases', translations: { 'pt-BR': 'Versões' }, link: '/releases/' },
+            'project/roadmap',
+            'project/contributing',
+          ],
+        },
       ],
     }),
   ],

@@ -1,7 +1,8 @@
 ---
 import '../styles/landing.css';
 
-const { lang, title, description } = Astro.props;
+// `page` is where a page is within its language.
+const { lang, title, description, page = '' } = Astro.props;
 const address = (path: string) => new URL(path, Astro.site).href;
 ---
 
@@ -20,8 +21,8 @@ const address = (path: string) => new URL(path, Astro.site).href;
     <meta property="og:image" content={address('/images/banner.jpg')} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href={address(Astro.url.pathname)} />
-    <link rel="alternate" hreflang="en" href={address('/')} />
-    <link rel="alternate" hreflang="pt" href={address('/pt/')} />
+    <link rel="alternate" hreflang="en" href={address(`/${page}`)} />
+    <link rel="alternate" hreflang="pt" href={address(`/pt/${page}`)} />
     <link rel="icon" href="/images/logo.svg" type="image/svg+xml" />
   </head>
   <body><slot /></body>

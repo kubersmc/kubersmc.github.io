@@ -1,0 +1,20 @@
+---
+// The links on top of the pages that are not documentation. `page` is where it is within its language.
+const { lang, page = '' } = Astro.props;
+const home = lang === 'pt' ? '/pt/' : '/';
+const words = lang === 'pt'
+  ? { docs: 'Documentação', mods: 'Criar mods', releases: 'Versões' }
+  : { docs: 'Documentation', mods: 'Make mods', releases: 'Releases' };
+---
+
+<header class="inner bar">
+  <a class="name" href={home}><img src="/images/logo.svg" alt="" width="36" height="36">kubers</a>
+  <a href={`${home}start/install/`}>{words.docs}</a>
+  <a href={`${home}#mods`}>{words.mods}</a>
+  <a href={`${home}releases/`} aria-current={page === 'releases/' ? 'page' : undefined}>{words.releases}</a>
+  <a href="https://discord.gg/HFmm7XczdH">Discord</a>
+  <a href="https://github.com/kubersmc/project-kubers">GitHub</a>
+  {lang === 'pt'
+    ? <a href={`/${page}`} lang="en" hreflang="en">English</a>
+    : <a href={`/pt/${page}`} lang="pt" hreflang="pt">Português</a>}
+</header>

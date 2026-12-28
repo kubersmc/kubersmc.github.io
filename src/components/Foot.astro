@@ -1,0 +1,24 @@
+---
+const words = Astro.props.lang === 'pt'
+  ? {
+      legal: 'Software livre sob a LGPL, versão 2.1 ou posterior. Não é feito por, nem afiliado a, Mojang, Microsoft, NeoForged ou FabricMC.',
+      project: 'Projeto',
+      report: 'Relatar um problema',
+    }
+  : {
+      legal: 'Free software under the LGPL, version 2.1 or later. Not made by, or affiliated with, Mojang, Microsoft, NeoForged or FabricMC.',
+      project: 'Project',
+      report: 'Report a problem',
+    };
+---
+
+<footer>
+  <div class="inner">
+    <p>{words.legal}</p>
+    <nav aria-label={words.project}>
+      <a href="https://github.com/kubersmc/project-kubers">GitHub</a>
+      <a href="https://discord.gg/HFmm7XczdH">Discord</a>
+      <a href="https://github.com/kubersmc/project-kubers/issues">{words.report}</a>
+    </nav>
+  </div>
+</footer>
