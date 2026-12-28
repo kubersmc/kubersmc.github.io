@@ -3,3 +3,4 @@ dist/
 .astro/
 # Fetched by scripts/guide.mjs
 src/content/docs/making-mods/
+src/content/docs/pt/making-mods/

@@ -21,11 +21,16 @@ What is pushed to `main` goes online by itself. It is also built again once a da
 | `astro.config.mjs` | The menu. A new page has to be added there. |
 | `src/styles` | How both look. |
 | `scripts/guide.mjs` | Gets the pages on making mods. |
+| `guide/pt` | The words of those pages in Portuguese. |
 
 - Every page is in English and Portuguese. Change both together.
 - The pages on making mods come from `docs/making-mods.md` in the repository of kubers, whose
   tests run the code in it. Change them there. To see them here before that is on `main`:
   `KUBERS_GUIDE=../kubers/docs/making-mods.md npm run dev`.
+- Their translation has `{{code}}` where the guide has code, which is taken from there with the
+  comments in `guide/pt/comments.json`. When the guide changes, the build names the pages to
+  look at, and the site says so on them. Once they are right again, run
+  `node scripts/guide.mjs --translated`.
 - What works is told as in the README of kubers. Keep them the same.
 - What kubers says is worded as in its `kubers-report`, and buttons as in `kubers-launcher`.
 - The colors are those of the logo: each loader's layer has its own.
