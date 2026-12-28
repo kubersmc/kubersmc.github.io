@@ -1,5 +1,6 @@
 ---
 import Landing from '../layouts/Landing.astro';
+import Download from '../components/Download.astro';
 ---
 
 <Landing
@@ -23,7 +24,7 @@ import Landing from '../layouts/Landing.astro';
       <div>
         <p>kubers is a mod loader and launcher for Minecraft: Java Edition. Put the mods of both in one folder and play. If something breaks, it says which mod did it and what to do.</p>
         <div class="actions">
-          <a class="button main" href="#start">Get kubers</a>
+          <a class="button main" href="#start" data-download>Get kubers</a>
           <a class="button" href="https://discord.gg/HFmm7XczdH">Join the Discord</a>
         </div>
       </div>
@@ -161,13 +162,15 @@ impl BlockEvents for Lamp {
   <section class="inner part start" id="start">
     <div>
       <h2>Get kubers</h2>
-      <p>There is no download yet, so for now you build it yourself. The Discord will tell when the first release is out.</p>
-      <ol class="steps">
-        <li>Install <a href="https://rustup.rs">Rust</a> and a JDK, 21 or newer.
+      <Download lang="en">
+        <p>There is no download yet, so for now you build it yourself. The Discord will tell when the first release is out.</p>
+        <p>It needs <a href="https://rustup.rs">Rust</a> and a JDK, 21 or newer. The program is then <code>target/release/kubers</code>.</p>
 <pre is:raw class="code" tabindex="0" aria-label="Commands to build kubers">git clone https://github.com/kubersmc/project-kubers.git
 cd project-kubers
-cargo build --release</pre></li>
-        <li>Open <code>target/release/kubers</code>, add an account and make an instance. An offline account needs only a name.</li>
+cargo build --release</pre>
+      </Download>
+      <ol class="steps">
+        <li>Open kubers, add an account and make an instance. An offline account needs only a name.</li>
         <li>Find mods in <em>Discover</em>, and play. To mix both kinds, pick Minecraft 26.1.2.</li>
       </ol>
       <p class="after"><a href="/start/install/">Every step, and other launchers</a>.</p>

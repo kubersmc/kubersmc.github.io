@@ -1,0 +1,68 @@
+---
+title: Instalar o kubers
+description: Como baixar o kubers, abrir e manter atualizado.
+---
+
+import Download from '../../../../components/Download.astro';
+
+<Download lang="pt">
+
+Ainda não há nada para baixar, então por enquanto é preciso [compilar](#compilar) o kubers. O
+[Discord](https://discord.gg/HFmm7XczdH) vai avisar quando a primeira versão sair.
+
+</Download>
+
+:::caution
+O kubers é novo. Ele ainda tem arestas, então faça backup dos seus mundos.
+
+O kubers é feito e testado no Linux. Windows e macOS não foram testados: neles, parar o jogo pelo
+launcher pode fechar o kubers e deixar o jogo aberto.
+:::
+
+## Abrir
+
+Abra o kubers pelos seus programas. Sem nenhum comando, como em um clique duplo, ele abre o
+launcher dele.
+
+Daqui, siga para [o primeiro jogo](../first-game/). Se prefere continuar no Prism Launcher,
+no PolyMC ou no MultiMC, veja [outros launchers](../other-launchers/).
+
+## Pegar uma versão mais nova
+
+O kubers procura uma versão nova quando abre, e só instala o que foi assinado com a chave de
+lançamento dele. O `.zip` para Windows e o que você mesmo compila não são atualizados.
+
+## Compilar
+
+Para isso, você precisa de:
+
+- **[Rust](https://rustup.rs)**.
+- **Um JDK, 21 ou mais novo.** Partes do kubers são escritas em Java. Ele só serve para
+  compilar: o Java em que o Minecraft roda, o próprio kubers baixa.
+- **Git**, para pegar o código.
+
+```sh
+git clone https://github.com/kubersmc/project-kubers.git
+cd project-kubers
+cargo build --release
+```
+
+A primeira vez demora. O programa fica em `target/release/kubers`, um arquivo só, que você
+pode colocar onde quiser.
+
+Para pegar uma versão mais nova depois:
+
+```sh
+git pull
+cargo build --release
+```
+
+Suas instâncias continuam como estão, porque não ficam na pasta do código.
+
+### CurseForge na sua própria cópia
+
+Os mods do Modrinth funcionam direto. O CurseForge pede uma chave a cada programa, e ela não
+fica no código. Sem ela, o launcher diz que o CurseForge não está disponível nesta cópia.
+
+Se você tem uma chave [do CurseForge](https://console.curseforge.com), coloque em
+`~/.config/kubers/curseforge.key`, e não mostre a ninguém.

@@ -1,5 +1,6 @@
 ---
 import Landing from '../../layouts/Landing.astro';
+import Download from '../../components/Download.astro';
 ---
 
 <Landing
@@ -23,7 +24,7 @@ import Landing from '../../layouts/Landing.astro';
       <div>
         <p>O kubers é um loader de mods e launcher para Minecraft: Java Edition. Coloque os mods dos dois na mesma pasta e jogue. Se algo quebrar, ele diz qual mod foi e o que fazer.</p>
         <div class="actions">
-          <a class="button main" href="#start">Baixar e compilar</a>
+          <a class="button main" href="#start" data-download>Baixar e compilar</a>
           <a class="button" href="https://discord.gg/HFmm7XczdH">Entrar no Discord</a>
         </div>
       </div>
@@ -160,14 +161,16 @@ impl BlockEvents for Lamp {
 
   <section class="inner part start" id="start">
     <div>
-      <h2>Baixar e compilar</h2>
-      <p>Ainda não há uma versão pronta, então por enquanto você mesmo compila. O Discord vai avisar quando a primeira sair.</p>
-      <ol class="steps">
-        <li>Instale o <a href="https://rustup.rs">Rust</a> e um JDK, 21 ou mais novo.
+      <h2>Baixar o kubers</h2>
+      <Download lang="pt">
+        <p>Ainda não há uma versão pronta, então por enquanto você mesmo compila. O Discord vai avisar quando a primeira sair.</p>
+        <p>Precisa do <a href="https://rustup.rs">Rust</a> e de um JDK, 21 ou mais novo. O programa fica em <code>target/release/kubers</code>.</p>
 <pre is:raw class="code" tabindex="0" aria-label="Comandos para compilar o kubers">git clone https://github.com/kubersmc/project-kubers.git
 cd project-kubers
-cargo build --release</pre></li>
-        <li>Abra <code>target/release/kubers</code>, adicione uma conta e crie uma instância. Uma conta offline só precisa de um nome.</li>
+cargo build --release</pre>
+      </Download>
+      <ol class="steps">
+        <li>Abra o kubers, adicione uma conta e crie uma instância. Uma conta offline só precisa de um nome.</li>
         <li>Ache mods em <em>Descobrir</em>, e jogue. Para misturar os dois tipos, escolha o Minecraft 26.1.2.</li>
       </ol>
       <p class="after"><a href="/pt/start/install/">Todos os passos, e outros launchers</a>.</p>

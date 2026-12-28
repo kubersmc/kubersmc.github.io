@@ -109,7 +109,8 @@ dt { font-weight: 600; }
 .start { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 48px clamp(32px, 6vw, 100px); }
 .steps { margin-top: 32px; padding-left: 1.5em; display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
 .steps li::marker { color: var(--krs); font-weight: 600; }
-.steps .code { margin-top: 12px; }
+.start kubers-download { margin-top: 24px; }
+.start [data-unreleased] > * + * { margin-top: 14px; }
 .limits { align-self: start; padding: 28px; border-radius: 12px; background: var(--panel); }
 .limits h3 { font-size: 1.25rem; font-weight: 600; }
 .start .after, .limits p { margin-top: 24px; }

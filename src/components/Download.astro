@@ -1,0 +1,212 @@
+---
+// The newest release: a button for the visitor's system, and all files below it.
+// Before the first release, what is in its slot is shown instead.
+import { newest } from '../newest';
+import { KINDS, REPOSITORY, findFile, type Processor, type System } from '../release';
+
+const WORDS = {
+  en: {
+    download: 'Download for',
+    version: 'Version',
+    others: 'All files',
+    notes: 'What is new, and checksums',
+    away: 'kubers runs on computers. Open this page on yours, or pick a file below.',
+    fits: {
+      windows: { x86: 'For most PCs.', arm: 'For PCs with an ARM processor.' },
+      macos: { x86: 'For Macs with an Intel processor.', arm: 'For Macs with Apple silicon (M1 or newer).' },
+      linux: { x86: 'For x86-64 processors, on any distribution.', arm: 'For ARM processors, on any distribution.' },
+    },
+    other: { x86: 'Get the one for Intel', arm: 'Get the one for Apple silicon' },
+    first: {
+      windows: 'Windows warns about it, for kubers has no paid certificate. Press <em>More info</em>, then <em>Run anyway</em>.',
+      macos: 'macOS stops it the first time, for kubers has no paid certificate. Allow it in <em>System Settings</em>, <em>Privacy &amp; Security</em>.',
+      linux: 'Allow the file to run in its properties, then open it. Or install kubers for yourself alone, without an administrator:',
+    },
+    command: 'Command to install kubers',
+    kinds: {
+      setup: 'Installer', msi: '.msi, for all users', zip: '.zip, does not update itself',
+      pkg: 'Installer', dmg: '.dmg, to drag to Applications',
+      appimage: 'AppImage, for any', deb: 'Debian, Ubuntu, Mint', rpm: 'Fedora, openSUSE', pacman: 'Arch, Manjaro', archive: '.tar.gz',
+    },
+  },
+  pt: {
+    download: 'Baixar para',
+    version: 'Versão',
+    others: 'Todos os arquivos',
+    notes: 'Novidades e checksums',
+    away: 'O kubers roda em computadores. Abra esta página no seu, ou escolha um arquivo abaixo.',
+    fits: {
+      windows: { x86: 'Para a maioria dos PCs.', arm: 'Para PCs com processador ARM.' },
+      macos: { x86: 'Para Macs com processador Intel.', arm: 'Para Macs com chip da Apple (M1 ou mais novo).' },
+      linux: { x86: 'Para processadores x86-64, em qualquer distribuição.', arm: 'Para processadores ARM, em qualquer distribuição.' },
+    },
+    other: { x86: 'Baixar o para Intel', arm: 'Baixar o para chip da Apple' },
+    first: {
+      windows: 'O Windows mostra um aviso, porque o kubers não tem um certificado pago. Clique em <em>Mais informações</em> e em <em>Executar assim mesmo</em>.',
+      macos: 'O macOS bloqueia na primeira vez, porque o kubers não tem um certificado pago. Libere em <em>Ajustes do Sistema</em>, <em>Privacidade e Segurança</em>.',
+      linux: 'Permita a execução nas propriedades do arquivo e abra. Ou instale o kubers só para você, sem precisar de administrador:',
+    },
+    command: 'Comando para instalar o kubers',
+    kinds: {
+      setup: 'Instalador', msi: '.msi, para todos os usuários', zip: '.zip, não se atualiza sozinho',
+      pkg: 'Instalador', dmg: '.dmg, para arrastar até Aplicativos',
+      appimage: 'AppImage, para qualquer uma', deb: 'Debian, Ubuntu, Mint', rpm: 'Fedora, openSUSE', pacman: 'Arch, Manjaro', archive: '.tar.gz',
+    },
+  },
+};
+
+const words = WORDS[Astro.props.lang as 'en' | 'pt'];
+const release = await newest;
+const NAMES: Record<System, string> = { windows: 'Windows', macos: 'macOS', linux: 'Linux' };
+const systems = Object.keys(NAMES) as System[];
+const processors = (system: System): [Processor, string][] =>
+  system === 'macos' ? [['arm', 'Apple'], ['x86', 'Intel']] : [['x86', 'x86-64'], ['arm', 'ARM']];
+const install = 'curl -fsSL https://raw.githubusercontent.com/kubersmc/project-kubers/main/packaging/linux/install.sh | sh';
+---
+
+<kubers-download class="not-content" data-release={JSON.stringify(release)}>
+  <div data-unreleased hidden={!!release}><slot /></div>
+  <div data-released hidden={!release}>
+    {systems.map((system) => (
+      <div data-for={system} hidden>
+        <a class="get" data-get>{words.download} {NAMES[system]}</a>
+        <p class="about-file">
+          {words.version} <span data-version>{release?.version}</span>, <span data-size></span>.{' '}
+          {processors(system).map(([processor]) => <span data-fits={processor} hidden>{words.fits[system][processor]}</span>)}
+          {' '}
+          {system === 'macos' && processors(system).map(([processor]) => (
+            <a data-other={processor} hidden>{words.other[processor]}</a>
+          ))}
+        </p>
+        <p set:html={words.first[system]} />
+        {system === 'linux' && <pre tabindex="0" aria-label={words.command}>{install}</pre>}
+      </div>
+    ))}
+    <p data-for="away" hidden>{words.away}</p>
+    <details open>
+    <summary>{words.others}</summary>
+    <div class="files">
+      {systems.map((system) => (
+        <div>
+          <h3>{NAMES[system]}</h3>
+          <ul>
+            {KINDS[system].map(({ kind, ends }) => (
+              <li>
+                <span>{words.kinds[kind as keyof typeof words.kinds]}</span>
+                <span class="links">
+                  {processors(system).map(([processor, name]) => {
+                    const file = findFile(release, ends[processor]);
+                    return <a data-end={ends[processor]} href={file?.url} hidden={!file} aria-label={`${NAMES[system]}, ${words.kinds[kind as keyof typeof words.kinds]}, ${name}`}>{name}</a>;
+                  })}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+    <p><a href={`${REPOSITORY}/releases/latest`}>{words.notes}</a></p>
+    </details>
+  </div>
+</kubers-download>
+
+<script>
+  import { KINDS, LATEST, findFile, readRelease, type Processor, type Release, type System } from '../release';
+
+  const system = findSystem();
+
+  /** The visitor's system, or null where kubers does not run, as on phones. */
+  function findSystem(): System | null {
+    const agent = navigator.userAgent;
+    // An iPad says that it is a Mac.
+    if (/Android|iPhone|iPad|CrOS/.test(agent) || (/Mac/.test(agent) && navigator.maxTouchPoints > 1)) return null;
+    if (/Windows/.test(agent)) return 'windows';
+    if (/Mac/.test(agent)) return 'macos';
+    return /Linux|X11/.test(agent) ? 'linux' : null;
+  }
+
+  /** Only some browsers tell the processor. Without that, it is the one that most have. */
+  async function findProcessor(): Promise<Processor> {
+    const told = await (navigator as any).userAgentData?.getHighEntropyValues(['architecture']).catch(() => null);
+    if (told?.architecture) return told.architecture === 'arm' ? 'arm' : 'x86';
+    return system === 'macos' || /aarch64|arm64/i.test(navigator.userAgent) ? 'arm' : 'x86';
+  }
+
+  /** Null when there is no release, or when GitHub does not answer. */
+  async function askGitHub(): Promise<Release | null> {
+    try {
+      const answer = await fetch(LATEST);
+      return answer.ok ? readRelease(await answer.json()) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function show(box: HTMLElement, release: Release, processor: Processor) {
+    const all = <T extends HTMLElement = HTMLElement>(what: string, inside: ParentNode = box) => [...inside.querySelectorAll<T>(what)];
+    const link = (to: HTMLAnchorElement, end: string) => {
+      const file = findFile(release, end);
+      to.hidden = !file;
+      if (file) to.href = file.url;
+      return file;
+    };
+    all('[data-unreleased]').forEach((part) => (part.hidden = true));
+    all('[data-released]').forEach((part) => (part.hidden = false));
+    all('[data-version]').forEach((part) => (part.textContent = release.version));
+    all<HTMLAnchorElement>('[data-end]').forEach((to) => link(to, to.dataset.end!));
+
+    const ends = system && KINDS[system][0].ends;
+    const file = ends && findFile(release, ends[processor]);
+    all('[data-for]').forEach((part) => (part.hidden = part.dataset.for !== (system ? file && system : 'away')));
+    if (!ends || !file) return;
+    const own = box.querySelector(`[data-for=${system}]`)!;
+    link(own.querySelector('[data-get]')!, ends[processor]);
+    // Whoever has the button seldom needs the rest. Left alone once the visitor opened it.
+    if (!('shown' in box.dataset)) box.querySelector('details')!.open = false;
+    box.dataset.shown = '';
+    own.querySelector('[data-size]')!.textContent = `${Math.round(file.size / 1e6)} MB`;
+    all('[data-fits]', own).forEach((part) => (part.hidden = part.dataset.fits !== processor));
+    all<HTMLAnchorElement>('[data-other]', own).forEach((to) => {
+      const other = to.dataset.other as Processor;
+      link(to, ends[other]);
+      if (other === processor) to.hidden = true;
+    });
+
+    // The button on top of the page does the same, and then shows what to do with the file.
+    all<HTMLAnchorElement>('[data-download]', document).forEach((button) => {
+      button.textContent = own.querySelector('[data-get]')!.textContent;
+      button.href = file.url;
+      button.onclick = () => box.closest('section')?.scrollIntoView();
+    });
+  }
+
+  const boxes = [...document.querySelectorAll<HTMLElement>('kubers-download')];
+  const asked = askGitHub();
+  const processor = await findProcessor();
+  for (const box of boxes) {
+    const built: Release | null = JSON.parse(box.dataset.release ?? 'null');
+    if (built) show(box, built, processor);
+  }
+  // There may be a newer one than when the site was built.
+  const release = await asked;
+  if (release) boxes.forEach((box) => show(box, release, processor));
+</script>
+
+<style>
+  kubers-download { display: block; --thin: color-mix(in srgb, currentColor 22%, transparent); --link: var(--sl-color-text-accent, var(--krs)); }
+  [hidden] { display: none !important; }
+  p, pre, h3, ul { margin: 0; }
+  a:not(.get) { color: var(--link); }
+  /* The first page has a color for links in its parts, which this must win over. */
+  kubers-download a.get { display: inline-block; padding: 14px 26px; border-radius: 8px; background: #35cdbd; color: #0c1117; font-size: 1.125rem; font-weight: 600; text-decoration: none; }
+  .get:hover { text-decoration: underline; }
+  [data-released] p { margin-top: 14px; }
+  pre { margin-top: 14px; padding: 14px 18px; border: 1px solid var(--thin); border-radius: 8px; font-size: .8125rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+  details { margin-top: 24px; }
+  summary { width: fit-content; font-weight: 600; cursor: pointer; }
+  h3 { font-size: 1rem; font-weight: 600; }
+  .files { display: grid; gap: 22px; margin-top: 16px; }
+  ul { list-style: none; padding: 0; font-size: .9375rem; }
+  li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 20px; padding-block: 7px; border-bottom: 1px solid var(--thin); }
+  .links { display: flex; gap: 18px; }
+</style>
