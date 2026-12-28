@@ -61,6 +61,7 @@ header.header {
 header.header .site-title img { background: #0c1117; border-radius: 8px; padding: 3px; }
 header.header dialog { color: var(--sl-color-gray-2); }
 header.header button kbd { background: none; border: 1px solid #1c9b8f; }
+header.header button kbd kbd { border: 0; }
 header.header starlight-lang-select label { --sl-select-width: 9em !important; }
 header.header select option { color: #0c1117; background: #ffffff; }
 
