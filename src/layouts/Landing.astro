@@ -1,0 +1,28 @@
+---
+import '../styles/landing.css';
+
+const { lang, title, description } = Astro.props;
+const address = (path: string) => new URL(path, Astro.site).href;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#7df3e6" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={address(Astro.url.pathname)} />
+    <meta property="og:image" content={address('/images/banner.jpg')} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href={address(Astro.url.pathname)} />
+    <link rel="alternate" hreflang="en" href={address('/')} />
+    <link rel="alternate" hreflang="pt" href={address('/pt/')} />
+    <link rel="icon" href="/images/logo.svg" type="image/svg+xml" />
+  </head>
+  <body><slot /></body>
+</html>

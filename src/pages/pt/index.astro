@@ -1,32 +1,21 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>kubers: mods de Fabric e NeoForge no mesmo jogo</title>
-<meta name="description" content="Um loader de mods e launcher de Minecraft que roda mods de Fabric e NeoForge juntos, e diz em palavras simples o que está errado quando eles falham.">
-<meta name="theme-color" content="#7df3e6">
-<meta property="og:type" content="website">
-<meta property="og:title" content="kubers: mods de Fabric e NeoForge no mesmo jogo">
-<meta property="og:description" content="Um loader de mods e launcher de Minecraft que diz em palavras simples o que está errado quando os mods falham.">
-<meta property="og:url" content="https://kubersmc.github.io/pt/">
-<meta property="og:image" content="https://kubersmc.github.io/images/banner.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://kubersmc.github.io/pt/">
-<link rel="alternate" hreflang="en" href="https://kubersmc.github.io/">
-<link rel="alternate" hreflang="pt" href="https://kubersmc.github.io/pt/">
-<link rel="icon" href="../images/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../style.css">
-</head>
-<body>
+---
+import Landing from '../../layouts/Landing.astro';
+---
+
+<Landing
+  lang="pt-BR"
+  title="kubers: mods de Fabric e NeoForge no mesmo jogo"
+  description="Um loader de mods e launcher de Minecraft que roda mods de Fabric e NeoForge juntos, e diz em palavras simples o que está errado quando eles falham."
+>
 
 <div class="layer kubers">
   <header class="inner bar">
-    <a class="name" href="./"><img src="../images/logo.svg" alt="" width="36" height="36">kubers</a>
+    <a class="name" href="/pt/"><img src="/images/logo.svg" alt="" width="36" height="36">kubers</a>
+    <a href="/pt/start/install/">Documentação</a>
     <a href="#mods">Criar mods</a>
     <a href="https://discord.gg/HFmm7XczdH">Discord</a>
-    <a href="https://github.com/Murilinho145SG/project-kubers">GitHub</a>
-    <a href="../" lang="en" hreflang="en">English</a>
+    <a href="https://github.com/kubersmc/project-kubers">GitHub</a>
+    <a href="/" lang="en" hreflang="en">English</a>
   </header>
   <main class="inner">
     <div class="opening">
@@ -41,7 +30,7 @@
     </div>
     <figure class="workshop">
       <div class="scene">
-        <img src="../images/workshop.jpg" width="1600" height="900" alt="Uma oficina no Minecraft. Uma célula de energia alimenta um triturador por um cano, e outro cano leva o que ele tritura até uma gaveta.">
+        <img src="/images/workshop.jpg" width="1600" height="900" alt="Uma oficina no Minecraft. Uma célula de energia alimenta um triturador por um cano, e outro cano leva o que ele tritura até uma gaveta.">
         <ol class="line">
           <li class="of-neoforge" style="--n:0;--x:28.2%;--y:79%">Energia, do Powah<span>NeoForge</span></li>
           <li class="of-neoforge" style="--n:1;--x:44%;--y:65%">Pipez<span>NeoForge</span></li>
@@ -92,7 +81,7 @@
     <div class="crash">
       <div>
         <h3>O relatório do crash</h3>
-<pre class="report">Description: Bootstrap
+<pre is:raw class="report">Description: Bootstrap
 
 net.neoforged.fml.ModLoadingException: Loading errors encountered:
     - Naturalist (naturalist) has failed to load correctly
@@ -111,7 +100,7 @@ net.neoforged.fml.ModLoadingException: Loading errors encountered:
       </div>
       <div>
         <h3>O que o kubers diz sobre ele</h3>
-<pre class="answer">O jogo fechou por causa de um erro:
+<pre is:raw class="answer">O jogo fechou por causa de um erro:
 
 <b>✗ 2 mods foram feitos para outra versão de NeoForge</b>  • Naturalist
   • TerraBlender
@@ -123,30 +112,30 @@ https://modrinth.com/mods?q=Cloth+Config+API</i></pre>
     </div>
     <div class="notes">
       <p>A maioria dos problemas nem chega até aí. O kubers confere os mods antes de o jogo abrir e lista de uma vez tudo o que falta, está desatualizado ou em conflito.</p>
-      <p>Já tem um loader? A checagem e as explicações funcionam com o Fabric Loader em qualquer Minecraft, e com o NeoForge a partir da 1.20.5.</p>
+      <p>Já tem um loader? A checagem e as explicações funcionam com o Fabric Loader em qualquer Minecraft, e com o NeoForge a partir da 1.20.5. <a href="/pt/playing/crashes/">Mais sobre checagem e crashes</a>.</p>
     </div>
   </section>
 
   <section class="inner part launcher">
     <div>
       <h2>Um launcher próprio</h2>
-      <p>Crie uma instância, ache mods no Modrinth e no CurseForge, e jogue. O que um mod precisa vem junto, e o kubers baixa o Minecraft e o Java sozinho.</p>
-      <p>Prefere o Prism Launcher, o PolyMC ou o MultiMC? O <code>kubers setup</code> liga o kubers neles.</p>
+      <p>Crie uma instância, ache mods e modpacks no Modrinth e no CurseForge, e jogue. O que um mod precisa vem junto, e o kubers baixa o Minecraft e o Java sozinho.</p>
+      <p>Prefere o Prism Launcher, o PolyMC ou o MultiMC? O <code>kubers setup</code> liga o kubers neles. <a href="/pt/start/first-game/">Tudo sobre o launcher</a>.</p>
     </div>
-    <img src="../images/launcher.png" width="1160" height="760" loading="lazy" alt="O launcher: a última instância jogada em cima com o botão de jogar, todas as instâncias abaixo, depois os mods populares.">
+    <img src="/images/launcher.png" width="1160" height="760" loading="lazy" alt="O launcher: a última instância jogada em cima com o botão de jogar, todas as instâncias abaixo, depois os mods populares.">
   </section>
 
   <section class="inner part" id="mods">
-    <img class="own-picture" src="../images/krs-mods.jpg" width="1080" height="440" loading="lazy" alt="Coisas de mods do kubers no jogo: uma lâmpada, máquinas, minério de rubi, um bloco da sorte, uma poça de suco de maçã, um caracol, um porquinho-cofre e um diabinho vermelho.">
+    <img class="own-picture" src="/images/krs-mods.jpg" width="1080" height="440" loading="lazy" alt="Coisas de mods do kubers no jogo: uma lâmpada, máquinas, minério de rubi, um bloco da sorte, uma poça de suco de maçã, um caracol, um porquinho-cofre e um diabinho vermelho.">
     <div class="own-text">
       <div>
         <h2>Faça seus próprios mods, em Rust</h2>
         <p>Tudo na imagem vem dos mods que o <code>kubers new</code> cria para você começar: blocos, máquinas com telas, minérios, fluidos e criaturas.</p>
         <p>Salve um arquivo com o jogo aberto, e um mod pequeno já roda a versão nova cerca de meio segundo depois. Se um mod falhar, o kubers para esse mod, diz em qual linha foi, e o jogo continua.</p>
         <p>Os mods do kubers rodam no Minecraft 26.1.2.</p>
-        <div class="actions"><a class="button" href="https://github.com/Murilinho145SG/project-kubers/blob/main/docs/making-mods.md">Ler o guia de mods (em inglês)</a></div>
+        <div class="actions"><a class="button" href="/pt/making-mods/overview/">Ler o guia de mods (em inglês)</a></div>
       </div>
-<pre class="code" tabindex="0" aria-label="Parte de um mod: uma lâmpada que acende ao ser usada"><b>#[block(name = "Lamp", sound = Glass)]</b>
+<pre is:raw class="code" tabindex="0" aria-label="Parte de um mod: uma lâmpada que acende ao ser usada"><b>#[block(name = "Lamp", sound = Glass)]</b>
 struct Lamp {
     <b>#[look(light = 15)]</b>
     lit: Look,
@@ -175,22 +164,24 @@ impl BlockEvents for Lamp {
       <p>Ainda não há uma versão pronta, então por enquanto você mesmo compila. O Discord vai avisar quando a primeira sair.</p>
       <ol class="steps">
         <li>Instale o <a href="https://rustup.rs">Rust</a> e um JDK, 21 ou mais novo.
-<pre class="code" tabindex="0" aria-label="Comandos para compilar o kubers">git clone https://github.com/Murilinho145SG/project-kubers.git
+<pre is:raw class="code" tabindex="0" aria-label="Comandos para compilar o kubers">git clone https://github.com/kubersmc/project-kubers.git
 cd project-kubers
 cargo build --release</pre></li>
         <li>Abra <code>target/release/kubers</code>, adicione uma conta e crie uma instância. Uma conta offline só precisa de um nome.</li>
-        <li>Ache mods em <em>Descobrir</em>, e jogue. Para misturar os dois tipos, use o <a href="https://modrinth.com/mod/forgified-fabric-api">Forgified Fabric API</a> no lugar do Fabric API.</li>
+        <li>Ache mods em <em>Descobrir</em>, e jogue. Para misturar os dois tipos, escolha o Minecraft 26.1.2.</li>
       </ol>
+      <p class="after"><a href="/pt/start/install/">Todos os passos, e outros launchers</a>.</p>
     </div>
     <aside class="limits">
       <h3>O kubers é novo</h3>
       <ul>
         <li>Faça backup dos seus mundos.</li>
         <li>Ele é feito e testado no Linux. Windows e macOS ainda não foram testados.</li>
-        <li>Contas da Microsoft e modpacks ainda estão por vir.</li>
+        <li>Contas da Microsoft ainda estão por vir.</li>
         <li>Servidores dedicados precisam de um loader próprio.</li>
         <li>Mods de Forge e Quilt não são carregados.</li>
       </ul>
+      <p><a href="/pt/playing/compatibility/">Que versões funcionam com o quê</a>.</p>
     </aside>
   </section>
 
@@ -198,12 +189,11 @@ cargo build --release</pre></li>
     <div class="inner">
       <p>Software livre sob a LGPL, versão 2.1 ou posterior. Não é feito por, nem afiliado a, Mojang, Microsoft, NeoForged ou FabricMC.</p>
       <nav aria-label="Projeto">
-        <a href="https://github.com/Murilinho145SG/project-kubers">GitHub</a>
+        <a href="https://github.com/kubersmc/project-kubers">GitHub</a>
         <a href="https://discord.gg/HFmm7XczdH">Discord</a>
-        <a href="https://github.com/Murilinho145SG/project-kubers/issues">Relatar um problema</a>
+        <a href="https://github.com/kubersmc/project-kubers/issues">Relatar um problema</a>
       </nav>
     </div>
   </footer>
 </div>
-</body>
-</html>
+</Landing>

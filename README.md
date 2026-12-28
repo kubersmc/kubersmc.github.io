@@ -1,17 +1,35 @@
 # kubers' web page
 
-What <https://kubersmc.github.io> shows. [kubers](https://github.com/Murilinho145SG/project-kubers)
+What <https://kubersmc.github.io> shows. [kubers](https://github.com/kubersmc/project-kubers)
 is a mod loader and launcher for Minecraft: Java Edition.
 
-It is plain HTML and CSS with nothing to build: open `index.html` to see it. What is pushed
-to `main` goes online.
+It is made with [Astro](https://astro.build) and [Starlight](https://starlight.astro.build),
+and needs Node 24:
 
-- `index.html` is in English, and `pt/index.html` says the same in Portuguese. Change both
-  together.
+```sh
+npm install
+npm run dev     # shows it at localhost:4321, and again whenever a file changes
+npm run build   # makes dist/, and looks for broken links
+```
+
+What is pushed to `main` goes online by itself. It is also built again once a day.
+
+| Where | What |
+| --- | --- |
+| `src/pages` | The first page, in English and in `pt`. |
+| `src/content/docs` | The documentation, in English and in `pt`. |
+| `astro.config.mjs` | The menu. A new page has to be added there. |
+| `src/styles` | How both look. |
+| `scripts/guide.mjs` | Gets the pages on making mods. |
+
+- Every page is in English and Portuguese. Change both together.
+- The pages on making mods come from `docs/making-mods.md` in the repository of kubers, whose
+  tests run the code in it. Change them there. To see them here before that is on `main`:
+  `KUBERS_GUIDE=../kubers/docs/making-mods.md npm run dev`.
 - What works is told as in the README of kubers. Keep them the same.
-- What kubers says about a crash is worded as in its `kubers-report`.
+- What kubers says is worded as in its `kubers-report`, and buttons as in `kubers-launcher`.
 - The colors are those of the logo: each loader's layer has its own.
 - The images come from `docs/images` of kubers. Pictures of the game show what really ran.
 
 Under the [LGPL](LICENSE), version 2.1 or later, as kubers is. The fonts have
-[their own license](fonts/OFL.txt).
+[their own license](public/fonts/OFL.txt).

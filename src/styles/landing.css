@@ -1,8 +1,6 @@
 /* The page is kubers' logo: its three layers, one below the other, on dark ground.
-   Colors are those of images/logo.svg and of the windows of kubers. */
-@font-face { font-family: Poppins; font-weight: 500; font-display: swap; src: url(fonts/poppins-medium.woff2) format("woff2"); }
-@font-face { font-family: Poppins; font-weight: 600; font-display: swap; src: url(fonts/poppins-semibold.woff2) format("woff2"); }
-@font-face { font-family: "JetBrains Mono"; font-display: swap; src: url(fonts/jetbrains-mono.woff2) format("woff2"); }
+   Colors are those of public/images/logo.svg and of the windows of kubers. */
+@import './fonts.css';
 
 :root {
   --krs: #7df3e6; --krs-lit: #35cdbd; --krs-dim: #1c9b8f;
@@ -114,6 +112,7 @@ dt { font-weight: 600; }
 .steps .code { margin-top: 12px; }
 .limits { align-self: start; padding: 28px; border-radius: 12px; background: var(--panel); }
 .limits h3 { font-size: 1.25rem; font-weight: 600; }
+.start .after, .limits p { margin-top: 24px; }
 .limits ul { margin-top: 14px; padding-left: 1.1em; display: grid; gap: 10px; color: var(--soft); }
 
 footer { border-top: 1px solid var(--line); color: var(--soft); font-size: .9375rem; }

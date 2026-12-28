@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.astro/
+# Fetched by scripts/guide.mjs
+src/content/docs/making-mods/

@@ -1,0 +1,14 @@
+{
+  "name": "kubers-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "guide": "node scripts/guide.mjs",
+    "dev": "npm run guide && astro dev",
+    "build": "npm run guide && astro build && node scripts/links.mjs"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.43.4",
+    "astro": "^7.5.3"
+  }
+}
