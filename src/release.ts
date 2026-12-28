@@ -20,10 +20,10 @@ export const KINDS: Record<System, { kind: string; ends: Record<Processor, strin
     { kind: 'dmg', ends: { x86: '-x86_64-macos.dmg', arm: '-aarch64-macos.dmg' } },
   ],
   linux: [
-    { kind: 'appimage', ends: { x86: '-x86_64.AppImage', arm: '-aarch64.AppImage' } },
     { kind: 'deb', ends: { x86: '_amd64.deb', arm: '_arm64.deb' } },
     { kind: 'rpm', ends: { x86: '.x86_64.rpm', arm: '.aarch64.rpm' } },
     { kind: 'pacman', ends: { x86: '-x86_64.pkg.tar.zst', arm: '-aarch64.pkg.tar.zst' } },
+    { kind: 'appimage', ends: { x86: '-x86_64.AppImage', arm: '-aarch64.AppImage' } },
     { kind: 'archive', ends: { x86: '-x86_64-linux.tar.gz', arm: '-aarch64-linux.tar.gz' } },
   ],
 };

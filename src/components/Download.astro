@@ -7,50 +7,54 @@ import { KINDS, REPOSITORY, findFile, type Processor, type System } from '../rel
 const WORDS = {
   en: {
     download: 'Download for',
+    which: 'Which Linux do you use?',
     version: 'Version',
+    missing: 'This version has no file for',
     others: 'All files',
     notes: 'What is new, and checksums',
     away: 'kubers runs on computers. Open this page on yours, or pick a file below.',
     fits: {
       windows: { x86: 'For most PCs.', arm: 'For PCs with an ARM processor.' },
       macos: { x86: 'For Macs with an Intel processor.', arm: 'For Macs with Apple silicon (M1 or newer).' },
-      linux: { x86: 'For x86-64 processors, on any distribution.', arm: 'For ARM processors, on any distribution.' },
+      linux: { x86: 'For x86-64 processors.', arm: 'For ARM processors.' },
     },
     other: { x86: 'Get the one for Intel', arm: 'Get the one for Apple silicon' },
     first: {
       windows: 'Windows warns about it, for kubers has no paid certificate. Press <em>More info</em>, then <em>Run anyway</em>.',
       macos: 'macOS stops it the first time, for kubers has no paid certificate. Allow it in <em>System Settings</em>, <em>Privacy &amp; Security</em>.',
-      linux: 'Allow the file to run in its properties, then open it. Or install kubers for yourself alone, without an administrator:',
+      linux: 'Open the file to install it. An AppImage is not installed: allow it to run in its properties first. Or install kubers with a command, for yourself alone and without an administrator:',
     },
     command: 'Command to install kubers',
     kinds: {
       setup: 'Installer', msi: '.msi, for all users', zip: '.zip, does not update itself',
       pkg: 'Installer', dmg: '.dmg, to drag to Applications',
-      appimage: 'AppImage, for any', deb: 'Debian, Ubuntu, Mint', rpm: 'Fedora, openSUSE', pacman: 'Arch, Manjaro', archive: '.tar.gz',
+      appimage: 'Any other (AppImage)', deb: 'Debian, Ubuntu, Mint', rpm: 'Fedora, openSUSE', pacman: 'Arch, Manjaro', archive: '.tar.gz',
     },
   },
   pt: {
     download: 'Baixar para',
+    which: 'Qual Linux você usa?',
     version: 'Versão',
+    missing: 'Esta versão não tem arquivo para',
     others: 'Todos os arquivos',
     notes: 'Novidades e checksums',
     away: 'O kubers roda em computadores. Abra esta página no seu, ou escolha um arquivo abaixo.',
     fits: {
       windows: { x86: 'Para a maioria dos PCs.', arm: 'Para PCs com processador ARM.' },
       macos: { x86: 'Para Macs com processador Intel.', arm: 'Para Macs com chip da Apple (M1 ou mais novo).' },
-      linux: { x86: 'Para processadores x86-64, em qualquer distribuição.', arm: 'Para processadores ARM, em qualquer distribuição.' },
+      linux: { x86: 'Para processadores x86-64.', arm: 'Para processadores ARM.' },
     },
     other: { x86: 'Baixar o para Intel', arm: 'Baixar o para chip da Apple' },
     first: {
       windows: 'O Windows mostra um aviso, porque o kubers não tem um certificado pago. Clique em <em>Mais informações</em> e em <em>Executar assim mesmo</em>.',
       macos: 'O macOS bloqueia na primeira vez, porque o kubers não tem um certificado pago. Libere em <em>Ajustes do Sistema</em>, <em>Privacidade e Segurança</em>.',
-      linux: 'Permita a execução nas propriedades do arquivo e abra. Ou instale o kubers só para você, sem precisar de administrador:',
+      linux: 'Abra o arquivo para instalar. O AppImage não se instala: antes de abrir, permita a execução nas propriedades dele. Ou instale o kubers por um comando, só para você e sem precisar de administrador:',
     },
     command: 'Comando para instalar o kubers',
     kinds: {
       setup: 'Instalador', msi: '.msi, para todos os usuários', zip: '.zip, não se atualiza sozinho',
       pkg: 'Instalador', dmg: '.dmg, para arrastar até Aplicativos',
-      appimage: 'AppImage, para qualquer uma', deb: 'Debian, Ubuntu, Mint', rpm: 'Fedora, openSUSE', pacman: 'Arch, Manjaro', archive: '.tar.gz',
+      appimage: 'Qualquer outro (AppImage)', deb: 'Debian, Ubuntu, Mint', rpm: 'Fedora, openSUSE', pacman: 'Arch, Manjaro', archive: '.tar.gz',
     },
   },
 };
@@ -68,10 +72,21 @@ const install = 'curl -fsSL https://raw.githubusercontent.com/kubersmc/project-k
   <div data-unreleased hidden={!!release}><slot /></div>
   <div data-released hidden={!release}>
     {systems.map((system) => (
-      <div data-for={system} hidden>
-        <a class="get" data-get>{words.download} {NAMES[system]}</a>
+      <div data-for={system} data-name={`${words.download} ${NAMES[system]}`} hidden>
+        {system === 'linux' ? (
+          <Fragment>
+            <p class="which">{words.which}</p>
+            <div class="choices">
+              {KINDS.linux.filter(({ kind }) => kind !== 'archive').map(({ kind }) => (
+                <a class="get" data-get={kind}>{words.kinds[kind as keyof typeof words.kinds]}</a>
+              ))}
+            </div>
+          </Fragment>
+        ) : (
+          <a class="get" data-get={KINDS[system][0].kind}>{words.download} {NAMES[system]}</a>
+        )}
         <p class="about-file">
-          {words.version} <span data-version>{release?.version}</span>, <span data-size></span>.{' '}
+          {words.version} <span data-version>{release?.version}</span><span data-size></span>.{' '}
           {processors(system).map(([processor]) => <span data-fits={processor} hidden>{words.fits[system][processor]}</span>)}
           {' '}
           {system === 'macos' && processors(system).map(([processor]) => (
@@ -83,15 +98,16 @@ const install = 'curl -fsSL https://raw.githubusercontent.com/kubersmc/project-k
       </div>
     ))}
     <p data-for="away" hidden>{words.away}</p>
+    {systems.map((system) => <p data-for={`no-${system}`} hidden>{words.missing} {NAMES[system]}.</p>)}
     <details open>
     <summary>{words.others}</summary>
     <div class="files">
       {systems.map((system) => (
-        <div>
+        <div data-group hidden={!KINDS[system].some(({ ends }) => processors(system).some(([processor]) => findFile(release, ends[processor])))}>
           <h3>{NAMES[system]}</h3>
           <ul>
             {KINDS[system].map(({ kind, ends }) => (
-              <li>
+              <li data-group hidden={!processors(system).some(([processor]) => findFile(release, ends[processor]))}>
                 <span>{words.kinds[kind as keyof typeof words.kinds]}</span>
                 <span class="links">
                   {processors(system).map(([processor, name]) => {
@@ -154,17 +170,21 @@ const install = 'curl -fsSL https://raw.githubusercontent.com/kubersmc/project-k
     all('[data-released]').forEach((part) => (part.hidden = false));
     all('[data-version]').forEach((part) => (part.textContent = release.version));
     all<HTMLAnchorElement>('[data-end]').forEach((to) => link(to, to.dataset.end!));
+    all('[data-group]').forEach((group) => (group.hidden = !group.querySelector('[data-end]:not([hidden])')));
 
     const ends = system && KINDS[system][0].ends;
     const file = ends && findFile(release, ends[processor]);
-    all('[data-for]').forEach((part) => (part.hidden = part.dataset.for !== (system ? file && system : 'away')));
+    all('[data-for]').forEach((part) => (part.hidden = part.dataset.for !== (!system ? 'away' : file ? system : `no-${system}`)));
     if (!ends || !file) return;
-    const own = box.querySelector(`[data-for=${system}]`)!;
-    link(own.querySelector('[data-get]')!, ends[processor]);
+    const own = box.querySelector<HTMLElement>(`[data-for=${system}]`)!;
+    all<HTMLAnchorElement>('[data-get]', own).forEach((to) => {
+      link(to, KINDS[system].find(({ kind }) => kind === to.dataset.get)!.ends[processor]);
+    });
     // Whoever has the button seldom needs the rest. Left alone once the visitor opened it.
     if (!('shown' in box.dataset)) box.querySelector('details')!.open = false;
     box.dataset.shown = '';
-    own.querySelector('[data-size]')!.textContent = `${Math.round(file.size / 1e6)} MB`;
+    // Those for Linux differ, and there is one line for all.
+    if (system !== 'linux') own.querySelector('[data-size]')!.textContent = `, ${Math.round(file.size / 1e6)} MB`;
     all('[data-fits]', own).forEach((part) => (part.hidden = part.dataset.fits !== processor));
     all<HTMLAnchorElement>('[data-other]', own).forEach((to) => {
       const other = to.dataset.other as Processor;
@@ -173,8 +193,10 @@ const install = 'curl -fsSL https://raw.githubusercontent.com/kubersmc/project-k
     });
 
     // The button on top of the page does the same, and then shows what to do with the file.
+    // Browsers do not tell which Linux it is, so there it only leads to the choice.
     all<HTMLAnchorElement>('[data-download]', document).forEach((button) => {
-      button.textContent = own.querySelector('[data-get]')!.textContent;
+      button.textContent = own.dataset.name!;
+      if (system === 'linux') return;
       button.href = file.url;
       button.onclick = () => box.closest('section')?.scrollIntoView();
     });
@@ -199,6 +221,9 @@ const install = 'curl -fsSL https://raw.githubusercontent.com/kubersmc/project-k
   a:not(.get) { color: var(--link); }
   /* The first page has a color for links in its parts, which this must win over. */
   kubers-download a.get { display: inline-block; padding: 14px 26px; border-radius: 8px; background: #35cdbd; color: #0c1117; font-size: 1.125rem; font-weight: 600; text-decoration: none; }
+  .choices { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .choices .get { padding: 11px 18px; font-size: 1rem; }
+  .which { font-weight: 600; }
   .get:hover { text-decoration: underline; }
   [data-released] p { margin-top: 14px; }
   pre { margin-top: 14px; padding: 14px 18px; border: 1px solid var(--thin); border-radius: 8px; font-size: .8125rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
