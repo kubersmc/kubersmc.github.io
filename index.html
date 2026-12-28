@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kubers: Fabric and NeoForge mods in the same game</title>
+<meta name="description" content="A Minecraft mod loader and launcher that runs Fabric and NeoForge mods together, and says in plain words what is wrong when they fail.">
+<meta name="theme-color" content="#7df3e6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="kubers: Fabric and NeoForge mods in the same game">
+<meta property="og:description" content="A Minecraft mod loader and launcher that says in plain words what is wrong when mods fail.">
+<meta property="og:url" content="https://kubersmc.github.io/">
+<meta property="og:image" content="https://kubersmc.github.io/images/banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://kubersmc.github.io/">
+<link rel="alternate" hreflang="en" href="https://kubersmc.github.io/">
+<link rel="alternate" hreflang="pt" href="https://kubersmc.github.io/pt/">
+<link rel="icon" href="images/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="layer kubers">
+  <header class="inner bar">
+    <a class="name" href="./"><img src="images/logo.svg" alt="" width="36" height="36">kubers</a>
+    <a href="#mods">Make mods</a>
+    <a href="https://discord.gg/HFmm7XczdH">Discord</a>
+    <a href="https://github.com/Murilinho145SG/project-kubers">GitHub</a>
+    <a href="pt/" lang="pt" hreflang="pt">Português</a>
+  </header>
+  <main class="inner">
+    <div class="opening">
+      <h1>Fabric and NeoForge mods in the same game</h1>
+      <div>
+        <p>kubers is a mod loader and launcher for Minecraft: Java Edition. Put the mods of both in one folder and play. If something breaks, it says which mod did it and what to do.</p>
+        <div class="actions">
+          <a class="button main" href="#start">Get kubers</a>
+          <a class="button" href="https://discord.gg/HFmm7XczdH">Join the Discord</a>
+        </div>
+      </div>
+    </div>
+    <figure class="workshop">
+      <div class="scene">
+        <img src="images/workshop.jpg" width="1600" height="900" alt="A workshop in Minecraft. A power cell feeds a grinder through a pipe, and a second pipe takes what it grinds to a drawer.">
+        <ol class="line">
+          <li class="of-neoforge" style="--n:0;--x:28.2%;--y:79%">Power, from Powah<span>NeoForge</span></li>
+          <li class="of-neoforge" style="--n:1;--x:44%;--y:65%">Pipez<span>NeoForge</span></li>
+          <li class="of-fabric" style="--n:2;--x:56.2%;--y:71%">Tech Reborn<span>Fabric</span></li>
+          <li class="of-neoforge" style="--n:3;--x:67.2%;--y:58%">Pipez<span>NeoForge</span></li>
+          <li class="of-fabric" style="--n:4;--x:80%;--y:64%">Extended Drawers<span>Fabric</span></li>
+        </ol>
+      </div>
+      <figcaption class="caption">One production line out of four mods, two of each kind. Power, items and fluids pass between them, both ways. Mixing works on Minecraft 26.1.2.</figcaption>
+    </figure>
+  </main>
+</div>
+
+<section class="layer fabric">
+  <svg class="edge" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path fill="#35cdbd" d="M0-1L50 6V10L0 3Z"/><path fill="#1c9b8f" d="M100-1L50 6V10L100 3Z"/><path fill="#7df3e6" d="M0-1H100V0L50 7L0 0Z"/></svg>
+  <div class="inner about">
+    <div>
+      <h2>The Fabric layer</h2>
+      <p>A loader written for kubers. It behaves the way Fabric Loader does and offers mods the same API, so they run as their authors made them.</p>
+    </div>
+    <dl>
+      <div><dt>Minecraft</dt><dd>26.1 or newer</dd></div>
+      <div><dt>To install first</dt><dd>Nothing. Fabric Loader is not needed.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="layer neoforge">
+  <svg class="edge" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path fill="#dcc99d" d="M0-1L50 6V10L0 3Z"/><path fill="#b7a274" d="M100-1L50 6V10L100 3Z"/><path fill="#f3e7cb" d="M0-1H100V0L50 7L0 0Z"/></svg>
+  <div class="inner about">
+    <div>
+      <h2>The NeoForge layer</h2>
+      <p>NeoForge's own code, which kubers downloads and puts together with your copy of the game. It also spares the game work that it repeats while loading, so it opens faster.</p>
+    </div>
+    <dl>
+      <div><dt>Minecraft</dt><dd>26.1.2, 26.2, 26.3 and 26.4.1</dd></div>
+      <div><dt>To install first</dt><dd>Nothing. kubers gets NeoForge the first time you play.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<div class="ground">
+  <svg class="edge" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path fill="#e0702f" d="M0-1L50 6V10L0 3Z"/><path fill="#b9531b" d="M100-1L50 6V10L100 3Z"/><path fill="#f59a5e" d="M0-1H100V0L50 7L0 0Z"/></svg>
+
+  <section class="inner part">
+    <h2>A crash you can read</h2>
+    <p>One missing mod can take dozens down with it. kubers looks for the cause, and tells you what to download, update or remove.</p>
+    <div class="crash">
+      <div>
+        <h3>The crash report</h3>
+<pre class="report">Description: Bootstrap
+
+net.neoforged.fml.ModLoadingException: Loading errors encountered:
+    - Naturalist (naturalist) has failed to load correctly
+      java.lang.NoClassDefFoundError: net/neoforged/neoforge/registries/DataPackRegistryEvent$NewRegistry
+    - TerraBlender (terrablender) has failed to load correctly
+      java.lang.NoClassDefFoundError: net/neoforged/neoforge/registries/DataPackRegistryEvent$NewRegistry
+    - More Culling (moreculling) has failed to load correctly
+      java.lang.NoClassDefFoundError: me/shedaniel/autoconfig/serializer/ConfigSerializer
+
+    at net.neoforged.fml.ModLoader.waitForFuture(ModLoader.java:253) ~[loader-12.0.0.jar:12.0] {}
+    at net.neoforged.fml.ModLoader.dispatchParallelTask(ModLoader.java:216) ~[loader-12.0.0.jar:12.0] {}
+    at net.neoforged.fml.ModLoader.constructMods(ModLoader.java:124) ~[loader-12.0.0.jar:12.0] {}
+    at net.neoforged.fml.ModLoader.gatherAndInitializeMods(ModLoader.java:101) ~[loader-12.0.0.jar:12.0] {}
+    at net.neoforged.fml.startup.Client.main(Client.java:19) [loader-12.0.0.jar:12.0] {}
+    at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?] {}</pre>
+      </div>
+      <div>
+        <h3>What kubers says about it</h3>
+<pre class="answer">The game stopped because of an error:
+
+<b>✗ 2 mods were made for another version of NeoForge</b>  • Naturalist
+  • TerraBlender
+<i>→ Look for a version of these mods made for your NeoForge, or remove them</i>
+<b>✗ The mod "Cloth Config API" is not installed</b>  Needed by: More Culling
+<i>→ Download "Cloth Config API", version: the one for your Minecraft and loader
+https://modrinth.com/mods?q=Cloth+Config+API</i></pre>
+      </div>
+    </div>
+    <div class="notes">
+      <p>Most problems never get that far. kubers checks the mods before the game opens and lists all that is missing, outdated or in conflict at once.</p>
+      <p>Do you already have a loader? Checks and explanations work with Fabric Loader on any Minecraft, and with NeoForge from 1.20.5 on.</p>
+    </div>
+  </section>
+
+  <section class="inner part launcher">
+    <div>
+      <h2>Its own launcher</h2>
+      <p>Make an instance, find mods on Modrinth and CurseForge, and play. What a mod needs comes along with it, and kubers downloads Minecraft and Java by itself.</p>
+      <p>Do you prefer Prism Launcher, PolyMC or MultiMC? <code>kubers setup</code> turns kubers on in those.</p>
+    </div>
+    <img src="images/launcher.png" width="1160" height="760" loading="lazy" alt="The launcher, here in Portuguese: the last played instance on top with a play button, all instances below, then popular mods.">
+  </section>
+
+  <section class="inner part" id="mods">
+    <img class="own-picture" src="images/krs-mods.jpg" width="1080" height="440" loading="lazy" alt="Things from kubers mods in the game: a lamp, machines, ruby ore, a lucky block, a pool of apple juice, a snail, a piggy bank and a small red imp.">
+    <div class="own-text">
+      <div>
+        <h2>Make your own mods, in Rust</h2>
+        <p>Everything in the picture comes from the mods that <code>kubers new</code> makes for you to start from: blocks, machines with screens, ores, fluids and creatures.</p>
+        <p>Save a file while the game is open, and a small mod is running its new version about half a second later. If a mod fails, kubers stops it, says which line it was, and the game goes on.</p>
+        <p>Mods for kubers run on Minecraft 26.1.2.</p>
+        <div class="actions"><a class="button" href="https://github.com/Murilinho145SG/project-kubers/blob/main/docs/making-mods.md">Read the modding guide</a></div>
+      </div>
+<pre class="code" tabindex="0" aria-label="Part of a mod: a lamp that is lit when used"><b>#[block(name = "Lamp", sound = Glass)]</b>
+struct Lamp {
+    <b>#[look(light = 15)]</b>
+    lit: Look,
+    times_lit: u32, <i>// each lamp has its own</i>
+}
+
+impl BlockEvents for Lamp {
+    fn used(&amp;mut self, e: &amp;Used) -> Action {
+        self.lit.show();
+        self.times_lit += 1;
+        e.player.show(&amp;format!("Lit {} times", self.times_lit));
+        e.place.wake_after(20 * 30).into() <i>// half a minute</i>
+    }
+
+    fn tick(&amp;mut self, _: &amp;Tick) -> Result {
+        self.lit.hide();
+        Ok(())
+    }
+}</pre>
+    </div>
+  </section>
+
+  <section class="inner part start" id="start">
+    <div>
+      <h2>Get kubers</h2>
+      <p>There is no download yet, so for now you build it yourself. The Discord will tell when the first release is out.</p>
+      <ol class="steps">
+        <li>Install <a href="https://rustup.rs">Rust</a> and a JDK, 21 or newer.
+<pre class="code" tabindex="0" aria-label="Commands to build kubers">git clone https://github.com/Murilinho145SG/project-kubers.git
+cd project-kubers
+cargo build --release</pre></li>
+        <li>Open <code>target/release/kubers</code>, add an account and make an instance. An offline account needs only a name.</li>
+        <li>Find mods in <em>Discover</em>, and play. To mix both kinds, use <a href="https://modrinth.com/mod/forgified-fabric-api">Forgified Fabric API</a> instead of Fabric API.</li>
+      </ol>
+    </div>
+    <aside class="limits">
+      <h3>kubers is young</h3>
+      <ul>
+        <li>Keep backups of your worlds.</li>
+        <li>It is made and tested on Linux. Windows and macOS are untested.</li>
+        <li>Microsoft accounts and modpacks are still to come.</li>
+        <li>Dedicated servers need a loader of their own.</li>
+        <li>Forge and Quilt mods are not loaded.</li>
+      </ul>
+    </aside>
+  </section>
+
+  <footer>
+    <div class="inner">
+      <p>Free software under the LGPL, version 2.1 or later. Not made by, or affiliated with, Mojang, Microsoft, NeoForged or FabricMC.</p>
+      <nav aria-label="Project">
+        <a href="https://github.com/Murilinho145SG/project-kubers">GitHub</a>
+        <a href="https://discord.gg/HFmm7XczdH">Discord</a>
+        <a href="https://github.com/Murilinho145SG/project-kubers/issues">Report a problem</a>
+      </nav>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

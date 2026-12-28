@@ -1,0 +1,142 @@
+/* The page is kubers' logo: its three layers, one below the other, on dark ground.
+   Colors are those of images/logo.svg and of the windows of kubers. */
+@font-face { font-family: Poppins; font-weight: 500; font-display: swap; src: url(fonts/poppins-medium.woff2) format("woff2"); }
+@font-face { font-family: Poppins; font-weight: 600; font-display: swap; src: url(fonts/poppins-semibold.woff2) format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-display: swap; src: url(fonts/jetbrains-mono.woff2) format("woff2"); }
+
+:root {
+  --krs: #7df3e6; --krs-lit: #35cdbd; --krs-dim: #1c9b8f;
+  --fabric: #f3e7cb; --fabric-lit: #dcc99d; --fabric-dim: #b7a274;
+  --neo: #f59a5e; --neo-lit: #e0702f; --neo-dim: #b9531b;
+  --ink: #0c1117; --panel: #171e27; --line: #2c3743; --text: #eef2f5; --soft: #a9b6c2;
+  --side: clamp(20px, 5vw, 80px);
+  --edge: clamp(44px, 8vw, 130px);
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { font: 500 1.0625rem/1.6 Poppins, system-ui, sans-serif; color: var(--ink); background: var(--ink); }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+h1, h2 { font-weight: 600; line-height: 1.06; letter-spacing: -.035em; text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 5.6vw, 5.25rem); }
+h2 { font-size: clamp(2rem, 4.2vw, 3.75rem); }
+p { max-width: 34em; text-wrap: pretty; }
+pre, code { font-family: var(--mono); font-variant-ligatures: none; }
+.inner { max-width: 1360px; margin: 0 auto; padding: 0 var(--side); }
+
+/* Layers */
+.layer { position: relative; padding-bottom: clamp(40px, 6vw, 88px); }
+.layer.kubers { background: var(--krs); }
+.layer.fabric { background: var(--fabric); }
+.layer.neoforge { background: var(--neo); }
+.ground { color: var(--text); }
+.edge { display: block; width: 100%; height: var(--edge); margin-bottom: clamp(32px, 5vw, 72px); }
+
+/* Top */
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; padding-block: 20px; }
+.bar a { text-decoration: none; }
+.bar a:hover { text-decoration: underline; }
+.name { display: flex; align-items: center; gap: 10px; margin-right: auto; font-size: 1.5rem; font-weight: 600; letter-spacing: -.03em; }
+.name img { width: 36px; }
+/* The logo's top layer has the color of this one. */
+.kubers .name img { background: var(--ink); border-radius: 9px; padding: 4px; }
+
+.opening { padding-block: clamp(24px, 4vw, 52px) clamp(28px, 3vw, 44px); }
+.opening > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px 48px; margin-top: 28px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.button { display: inline-block; padding: 12px 22px; border-radius: 8px; border: 2px solid var(--ink); font-weight: 600; text-decoration: none; }
+.button.main { background: var(--ink); color: var(--krs); }
+.button:hover { text-decoration: underline; }
+.ground .button { border-color: var(--line); }
+.ground .button.main { background: var(--krs-lit); border-color: var(--krs-lit); color: var(--ink); }
+
+/* The workshop. Its labels stand where the machines are in the picture. */
+.workshop picture, .workshop img { display: block; width: 100%; }
+.scene { position: relative; }
+.scene img { aspect-ratio: 1600 / 620; object-fit: cover; object-position: 0 89%; border-radius: 12px; }
+.line { list-style: none; padding: 0; }
+.line li { background: var(--ink); color: var(--text); border-radius: 8px; border-bottom: 5px solid var(--of); padding: 7px 14px 6px; font-weight: 600; line-height: 1.3; }
+.line span { display: block; font-size: .875rem; font-weight: 500; color: var(--of); }
+.of-fabric { --of: var(--fabric); }
+.of-neoforge { --of: var(--neo); }
+.caption { margin-top: 14px; font-size: .9375rem; }
+
+@media (min-width: 1000px) {
+  .line li { position: absolute; left: var(--x); top: var(--y); transform: translateX(-50%); text-align: center; white-space: nowrap; animation: arrive .45s both cubic-bezier(.2, .8, .3, 1); animation-delay: calc(.25s + var(--n) * .16s); }
+  .line li::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 3px; height: 26px; margin-left: -1px; background: var(--of); }
+}
+@keyframes arrive { from { opacity: 0; translate: 0 14px; } }
+
+/* What each loader's layer is */
+.about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px clamp(32px, 6vw, 100px); }
+.about > div > p { margin-top: 20px; }
+dl { display: grid; gap: 14px; align-content: start; }
+dl > div { display: grid; grid-template-columns: 9.5em 1fr; gap: 4px 20px; padding-bottom: 14px; border-bottom: 2px solid rgb(12 17 23 / .22); }
+dl > div:last-child { border: 0; }
+dt { font-weight: 600; }
+
+/* Ground */
+.part { padding-block: clamp(40px, 5.5vw, 80px); }
+.edge + .part { padding-top: 0; }
+.part p { color: var(--soft); }
+.part h2 + p { margin-top: 20px; }
+.part a:not(.button) { color: var(--krs); }
+
+.crash { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px; margin-top: 40px; }
+.crash h3 { margin-bottom: 12px; font-size: 1.125rem; font-weight: 600; }
+.crash pre { height: 27.5rem; padding: 24px; border-radius: 12px; overflow: hidden; }
+.report { background: var(--panel); color: #8d98a3; font-size: .75rem; line-height: 1.7; -webkit-mask: linear-gradient(#000 45%, transparent); mask: linear-gradient(#000 45%, transparent); }
+.crash .answer { height: auto; min-height: 27.5rem; background: #0f3f40; color: #e8f3f2; font-size: clamp(.8125rem, 1.15vw, 1rem); line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+/* Lines that do not fit go on below their first word, as in a terminal kubers writes to. */
+.answer b, .answer i { display: block; text-indent: -2ch; font: inherit; }
+.answer b { padding-left: 2ch; color: #ffa08e; }
+.answer i { padding-left: 4ch; color: var(--krs); }
+.notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 48px; margin-top: 32px; }
+
+.launcher { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 5fr); gap: 32px clamp(32px, 5vw, 72px); align-items: center; }
+.launcher p + p { margin-top: 16px; }
+.launcher img { border-radius: 12px; }
+
+.own-picture { width: 100%; border-radius: 12px; }
+.own-text { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 32px clamp(32px, 5vw, 80px); padding-top: clamp(32px, 4vw, 56px); }
+.own-text p + p, .own-text .actions { margin-top: 20px; }
+.code { padding: 24px; border-radius: 12px; background: var(--panel); font-size: .875rem; line-height: 1.65; overflow-x: auto; }
+.code i { color: var(--soft); font-style: normal; }
+.code b { color: var(--krs); font-weight: 400; }
+
+.start { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 48px clamp(32px, 6vw, 100px); }
+.steps { margin-top: 32px; padding-left: 1.5em; display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
+.steps li::marker { color: var(--krs); font-weight: 600; }
+.steps .code { margin-top: 12px; }
+.limits { align-self: start; padding: 28px; border-radius: 12px; background: var(--panel); }
+.limits h3 { font-size: 1.25rem; font-weight: 600; }
+.limits ul { margin-top: 14px; padding-left: 1.1em; display: grid; gap: 10px; color: var(--soft); }
+
+footer { border-top: 1px solid var(--line); color: var(--soft); font-size: .9375rem; }
+footer .inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 48px; padding-block: 32px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+
+@media (max-width: 999px) {
+  .about, .crash, .launcher, .own-text, .start { grid-template-columns: minmax(0, 1fr); }
+  .line { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .crash .report { height: 14rem; }
+  .crash .answer { min-height: 0; }
+}
+@media (max-width: 600px) {
+  .bar { gap: 6px 20px; font-size: .9375rem; }
+  .bar .name { width: 100%; }
+  /* Only the machines, or they would be too small to make out. */
+  .scene { overflow: hidden; }
+  .scene img { width: 165%; max-width: none; margin-left: -37%; border-radius: 0; clip-path: inset(0 17% 0 22.5% round 12px); }
+  .notes { grid-template-columns: minmax(0, 1fr); }
+  dl > div { grid-template-columns: minmax(0, 1fr); }
+  .code { font-size: .75rem; padding: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .line li { animation: none; }
+}
