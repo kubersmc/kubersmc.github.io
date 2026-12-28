@@ -8,6 +8,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { setTimeout as sleep } from 'node:timers/promises';
 
 const REPOSITORY = 'https://github.com/kubersmc/project-kubers';
 const SITE = 'https://github.com/kubersmc/kubersmc.github.io';
@@ -24,9 +25,13 @@ const slug = (heading) =>
 async function read() {
   // KUBERS_GUIDE names a file to use instead, such as one being written.
   if (process.env.KUBERS_GUIDE) return readFile(process.env.KUBERS_GUIDE, 'utf8');
-  const answer = await fetch(SOURCE);
-  if (!answer.ok) throw new Error(`cannot fetch the guide: ${answer.status}`);
-  return answer.text();
+  // GitHub is out for a moment at times, which must not keep the site from being built.
+  for (let wait = 2; ; wait *= 2) {
+    const answer = await fetch(SOURCE).catch((error) => ({ status: error.message }));
+    if (answer.ok) return answer.text();
+    if (wait > 16) throw new Error(`cannot fetch the guide: ${answer.status}`);
+    await sleep(wait * 1000);
+  }
 }
 
 /** Takes the code out of a text, leaving a mark where each piece was. */
